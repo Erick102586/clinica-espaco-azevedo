@@ -1,0 +1,12 @@
+{
+  "name": "espaco-azevedo",
+  "version": "1.0.0",
+  "description": "Sistema de Gestão Espaço Azevedo",
+  "scripts": {
+    "start": "node servidor/server.js",
+    "install-deps": "npm install --prefix servidor"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

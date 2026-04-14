@@ -1,0 +1,26 @@
+# render.yaml — configuração automática do Render.com
+# Basta conectar o repositório GitHub ao Render que ele usa este arquivo.
+
+services:
+  - type: web
+    name: espaco-azevedo
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix servidor
+    startCommand: node servidor/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: AUTH_SECRET
+        generateValue: true       # Render gera automaticamente um valor seguro
+      - key: DATABASE_URL
+        fromDatabase:
+          name: espaco-azevedo-db
+          property: connectionString
+
+databases:
+  - name: espaco-azevedo-db
+    plan: free
+    databaseName: espaco_azevedo

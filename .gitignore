@@ -1,0 +1,19 @@
+# Variáveis de ambiente — jamais commitar
+servidor/.env
+servidor/.env.local
+servidor/.env.*.local
+
+# Dependências Node.js
+servidor/node_modules/
+node_modules/
+
+# Dados sensíveis e armazenamento local de usuários
+servidor/data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

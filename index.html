@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Azevedo</title>
+    <link rel="icon" type="image/png" href="Imagens/Imagem2.png">
+    <link rel="stylesheet" href="estilo.css?v=20260414-03">
+</head>
+<body class="auth-locked">
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <button type="button" id="btnDarkModeLogin" class="auth-darkmode-toggle" title="Alternar modo noturno">
+                <span class="dm-icon-login">🌙</span>
+            </button>
+            <div class="auth-brand">
+                <img src="Imagens/Imagem2.png" alt="Logo Espaço Azevedo" class="auth-logo">
+                <div>
+                    <h1>Espaço Azevedo</h1>
+                    <p id="authSubtitle">Faça login para acessar o sistema principal.</p>
+                </div>
+            </div>
+
+            <div id="authNotificacao" class="notificacao" style="display: none;"></div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Acesso ao sistema">
+                <button type="button" class="auth-tab-btn active" data-auth-tab="login">Entrar</button>
+                <button type="button" class="auth-tab-btn" data-auth-tab="register">Primeiro acesso</button>
+            </div>
+
+            <form id="formLogin" class="auth-panel active">
+                <div class="form-group">
+                    <label for="loginUsuario">Login</label>
+                    <input type="text" id="loginUsuario" placeholder="Seu login de acesso" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senhaUsuario">Senha</label>
+                    <input type="password" id="senhaUsuario" placeholder="Sua senha" required>
+                </div>
+
+                <button type="button" id="btnAbrirTrocaSenha" class="auth-forgot-btn">Esqueci minha senha</button>
+
+                <button type="submit" class="btn-primary auth-submit">Entrar no sistema</button>
+            </form>
+
+            <form id="formRegistro" class="auth-panel">
+                <div class="form-group">
+                    <label for="nomeAcesso">Nome do responsável</label>
+                    <input type="text" id="nomeAcesso" placeholder="Como deseja se identificar" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="novoLoginUsuario">Criar login</label>
+                    <input type="text" id="novoLoginUsuario" placeholder="Ex: admin.azevedo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="novaSenhaUsuario">Criar senha</label>
+                    <input type="password" id="novaSenhaUsuario" placeholder="Mínimo de 6 caracteres" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarSenhaUsuario">Confirmar senha</label>
+                    <input type="password" id="confirmarSenhaUsuario" placeholder="Repita a senha" required>
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit">Salvar acesso e entrar</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="appShell" class="container app-shell">
+        <header>
+            <div class="header-content">
+                <img src="Imagens/Imagem2.png" alt="Logo Espaço Azevedo" class="logo">
+                <div class="header-text">
+                    <h1>Sistema de Gestão <br>Espaço Azevedo</h1>
+                    <p class="subtitle">Agendamentos e Lembretes Automáticos</p>
+                </div>
+                <div id="authUserPanel" class="auth-user-panel">
+                    <span id="authUserName" class="auth-user-name"></span>
+                    <button type="button" id="btnDarkMode" title="Alternar modo noturno">
+                        <span class="dm-icon">🌙</span>
+                        <span id="dmLabel">Modo noturno</span>
+                    </button>
+                    <button type="button" id="btnLogout" class="btn-secondary btn-logout">Sair</button>
+                </div>
+            </div>
+        </header>
+        <div id="notificacao" class="notificacao" style="display: none;"></div>
+
+        <nav class="tabs">
+            <div class="tabs-main">
+                <button class="tab-btn active" data-tab="pacientes">Pacientes</button>
+                <button class="tab-btn" data-tab="agendamentos">Agendamentos</button>
+                <button class="tab-btn" data-tab="lembretes">Lembretes</button>
+            </div>
+
+            <div class="menu-docs-wrapper">
+                <button type="button" id="btnMenuDocs" class="menu-docs-trigger" aria-label="Abrir menu de documentos" aria-expanded="false">
+                    <span class="dot-grid" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </span>
+                </button>
+
+                <div id="menuDocsDropdown" class="menu-docs-dropdown">
+                    <button type="button" class="menu-docs-item" data-tab="relatorio-comparecimento">Relatório de Comparecimento</button>
+                    <button type="button" class="menu-docs-item" data-tab="atestados">Atestados</button>
+                    <button type="button" class="menu-docs-item" data-tab="contrato">Contrato</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- SEÇÃO: PACIENTES -->
+        <section id="pacientes" class="tab-content active">
+            <div class="form-section">
+                <h2>Registrar Novo Paciente</h2>
+                <form id="formPaciente">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomePaciente">Nome Completo *</label>
+                            <input type="text" id="nomePaciente" placeholder="Nome do paciente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cpfPaciente">CPF *</label>
+                            <input type="text" id="cpfPaciente" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefonePaciente">Telefone (WhatsApp) *</label>
+                            <input type="tel" id="telefonePaciente" placeholder="(11) 99999-9999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailPaciente">Email *</label>
+                            <input type="email" id="emailPaciente" placeholder="paciente@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataNascimento">Data de Nascimento</label>
+                            <input type="date" id="dataNascimento">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefoneEmergencia">Telefone de Emergência</label>
+                            <input type="tel" id="telefoneEmergencia" placeholder="(11) 98888-8888">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricaoPaciente">Notas do Paciente</label>
+                        <textarea id="descricaoPaciente" placeholder="Alergias, medicamentos, condições especiais..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">+ Adicionar Paciente</button>
+                </form>
+            </div>
+
+            <div class="lista-section">
+                <h2>Lista de Pacientes</h2>
+                <div class="search-bar">
+                    <input type="text" id="buscarPaciente" placeholder="Buscar paciente por nome ou CPF...">
+                </div>
+                <div id="listaPacientes" class="lista-grid">
+                    <p class="empty-state">Nenhum paciente registrado ainda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: AGENDAMENTOS -->
+        <section id="agendamentos" class="tab-content">
+            <div class="form-section">
+                <h2>Agendar Consulta</h2>
+                <form id="formAgendamento">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pacienteAgendamento">Selecione o Paciente *</label>
+                            <select id="pacienteAgendamento" required>
+                                <option value="">-- Escolha um paciente --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataConsulta">Data da Consulta *</label>
+                            <input type="date" id="dataConsulta" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="horaConsulta">Horário *</label>
+                            <input type="time" id="horaConsulta" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoConsulta">Tipo de Consulta</label>
+                            <select id="tipoConsulta">
+                                <option value="geral">Consulta Geral</option>
+                                <option value="retorno">Retorno</option>
+                                <option value="procedimento">Procedimento</option>
+                                <option value="emergencia">Emergência</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricaoAgendamento">Descrição/Motivo</label>
+                        <textarea id="descricaoAgendamento" placeholder="Motivo da consulta..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="enviarLembretes" checked>
+                        <label for="enviarLembretes">Enviar lembretes automáticos (24h e 1h antes)</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">+ Agendar Consulta</button>
+                </form>
+            </div>
+
+            <div class="lista-section">
+                <h2>Agendamentos Próximos</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="proxima-semana">Próxima Semana</button>
+                    <button class="filter-btn" data-filter="proxima-mes">Próximo Mês</button>
+                </div>
+                <div id="listaAgendamentos" class="lista-grid">
+                    <p class="empty-state">Nenhum agendamento registrado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: LEMBRETES -->
+        <section id="lembretes" class="tab-content">
+            <h2>Gerenciar Lembretes</h2>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="statLembretesEnviados">0</div>
+                    <div class="stat-label">Lembretes Enviados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statLembretesPendentes">0</div>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statTaxaConfirmacao">0%</div>
+                    <div class="stat-label">Taxa de Confirmação</div>
+                </div>
+            </div>
+
+            <div class="lembretes-config">
+                <h3>Configurar Lembretes</h3>
+                <div class="form-group">
+                    <label for="pacienteLembrete">Paciente para teste</label>
+                    <select id="pacienteLembrete">
+                        <option value="">-- Escolha um paciente --</option>
+                    </select>
+                </div>
+                <div class="config-item">
+                    <label>
+                        <input type="checkbox" id="lembreteWhatsapp" checked>
+                        <span>Enviar WhatsApp</span>
+                    </label>
+                    <p class="hint">24 horas e 1 hora antes da consulta</p>
+                </div>
+                <div class="config-item">
+                    <label>
+                        <input type="checkbox" id="lembreteSMS" checked>
+                        <span>Enviar SMS</span>
+                    </label>
+                    <p class="hint">24 horas e 1 hora antes da consulta</p>
+                </div>
+                <div class="config-item">
+                    <label>
+                        <input type="checkbox" id="lembreteEmail" checked>
+                        <span>Enviar E-mail</span>
+                    </label>
+                    <p class="hint">24 horas antes da consulta</p>
+                </div>
+                <button class="btn-primary" id="btnTesteLembrete">🧪 Enviar Teste</button>
+            </div>
+
+            <div class="lista-section">
+                <h2>Histórico de Lembretes</h2>
+                <div id="listaLembretes" class="lista-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Consulta</th>
+                                <th>Tipo</th>
+                                <th>Enviado em</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaLembretes">
+                            <tr class="empty-state">
+                                <td colspan="5">Nenhum lembrete enviado ainda.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: RELATÓRIO DE COMPARECIMENTO -->
+        <section id="relatorio-comparecimento" class="tab-content">
+            <h2>📊 Relatório de Comparecimento</h2>
+            <div class="docs-section">
+                <p>Relatório de presença e comparecimentos dos pacientes às consultas agendadas.</p>
+                
+                <div class="form-section">
+                    <h3>Filtrar Relatório</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filtroDataRelatorio">Período</label>
+                            <input type="month" id="filtroDataRelatorio">
+                        </div>
+                        <div class="form-group">
+                            <label for="filtroPacienteRelatorio">Paciente</label>
+                            <select id="filtroPacienteRelatorio">
+                                <option value="">-- Todos os Pacientes --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="btnGerarRelatorio">📄 Gerar Relatório</button>
+                </div>
+
+                <div class="lista-section">
+                    <h3>Relatório</h3>
+                    <div class="relatorio-container">
+                        <table id="tabelaRelatorioComparecimento" class="relatorio-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Paciente</th>
+                                    <th>Horário</th>
+                                    <th>Status</th>
+                                    <th>Observações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="empty-state">
+                                    <td colspan="5">Selecione um período para visualizar o relatório.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: ATESTADOS -->
+        <section id="atestados" class="tab-content">
+            <h2>📜 Atestados</h2>
+            <div class="docs-section">
+                <p>Gerar e gerenciar atestados médicos para os pacientes.</p>
+                
+                <div class="form-section">
+                    <h3>Novo Atestado</h3>
+                    <form id="formAtestado">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pacienteAtestado">Paciente *</label>
+                                <select id="pacienteAtestado" required>
+                                    <option value="">-- Escolha um paciente --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dataAtestado">Data do Atestado *</label>
+                                <input type="date" id="dataAtestado" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="diasAfastamento">Dias de Afastamento *</label>
+                                <input type="number" id="diasAfastamento" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motivoAtestado">Motivo *</label>
+                                <input type="text" id="motivoAtestado" placeholder="Ex: Consulta médica, tratamento..." required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricaoAtestado">Descrição/Observações</label>
+                            <textarea id="descricaoAtestado" placeholder="Informações adicionais..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">📜 Gerar Atestado</button>
+                    </form>
+                </div>
+
+                <div class="lista-section">
+                    <h3>Atestados Recentes</h3>
+                    <div id="listaAtestados" class="lista-grid">
+                        <p class="empty-state">Nenhum atestado gerado ainda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CONTRATO -->
+        <section id="contrato" class="tab-content">
+            <h2>📋 Contrato</h2>
+            <div class="docs-section">
+                <p>Gerenciar contratos e termos de consentimento com os pacientes.</p>
+                
+                <div class="form-section">
+                    <h3>Novo Contrato</h3>
+                    <form id="formContrato">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pacienteContrato">Paciente *</label>
+                                <select id="pacienteContrato" required>
+                                    <option value="">-- Escolha um paciente --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tipoContrato">Tipo de Contrato *</label>
+                                <select id="tipoContrato" required>
+                                    <option value="">-- Selecione --</option>
+                                    <option value="consentimento">Termo de Consentimento</option>
+                                    <option value="prestacao-servico">Prestação de Serviço</option>
+                                    <option value="confidencialidade">Confidencialidade</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dataContratoAssinado">Data de Assinatura *</label>
+                                <input type="date" id="dataContratoAssinado" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="statusContrato">Status *</label>
+                                <select id="statusContrato" required>
+                                    <option value="assinado">Assinado</option>
+                                    <option value="pendente">Pendente de Assinatura</option>
+                                    <option value="expirado">Expirado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricaoContrato">Descrição/Observações</label>
+                            <textarea id="descricaoContrato" placeholder="Detalhes do contrato..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">💾 Registrar Contrato</button>
+                    </form>
+                </div>
+
+                <div class="lista-section">
+                    <h3>Contratos Registrados</h3>
+                    <div id="listaContratos" class="lista-grid">
+                        <p class="empty-state">Nenhum contrato registrado ainda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL: Detalhes do Paciente -->
+    <div id="modalPaciente" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalPacienteNome"></h2>
+            <div id="modalPacienteDetalhes"></div>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="btnVerFicha">📋 Ver Ficha do Paciente</button>
+                <button class="btn-secondary" id="btnEditarPaciente">✏️ Editar</button>
+                <button class="btn-danger" id="btnDeletarPaciente">🗑️ Deletar</button>
+                <button class="btn-primary" id="btnAgendar">+ Agendar Consulta</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalTrocaSenha" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Segurança de acesso</h2>
+            <form id="formTrocaSenha">
+                <div class="form-group">
+                    <label for="senhaAtual">Senha atual</label>
+                    <input type="password" id="senhaAtual" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="novaSenha">Nova senha</label>
+                    <input type="password" id="novaSenha" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarNovaSenha">Confirmar nova senha</label>
+                    <input type="password" id="confirmarNovaSenha" minlength="6" required>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Salvar nova senha</button>
+                    <button type="button" class="btn-secondary" id="btnCancelarTrocaSenha">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Editar Paciente -->
+    <div id="modalEditarPaciente" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>✏️ Editar Paciente</h2>
+            <form id="formEditarPaciente">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editNomePaciente">Nome Completo *</label>
+                        <input type="text" id="editNomePaciente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCpfPaciente">CPF *</label>
+                        <input type="text" id="editCpfPaciente" placeholder="000.000.000-00" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTelefonePaciente">Telefone (WhatsApp) *</label>
+                        <input type="tel" id="editTelefonePaciente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmailPaciente">Email *</label>
+                        <input type="email" id="editEmailPaciente" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDataNascimento">Data de Nascimento</label>
+                        <input type="date" id="editDataNascimento">
+                    </div>
+                    <div class="form-group">
+                        <label for="editTelefoneEmergencia">Telefone de Emergência</label>
+                        <input type="tel" id="editTelefoneEmergencia">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNotasPaciente">Notas do Paciente</label>
+                    <textarea id="editNotasPaciente" placeholder="Alergias, medicamentos, condições especiais..."></textarea>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">💾 Salvar Alterações</button>
+                    <button type="button" class="btn-secondary" id="btnCancelarEdicao">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Detalhes do Agendamento -->
+    <div id="modalAgendamento" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalAgendamentoTitulo"></h2>
+            <div id="modalAgendamentoDetalhes"></div>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="btnEditarAgendamento">✏️ Editar</button>
+                <button class="btn-warning" id="btnEnviarLembrete">📢 Enviar Lembrete Agora</button>
+                <button class="btn-danger" id="btnCancelarAgendamento">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Ficha Clínica -->
+    <div id="modalFicha" class="modal">
+        <div class="modal-content modal-lg">
+            <span class="close">&times;</span>
+            <h2>📋 Ficha do Paciente - <span id="modalFichaNome"></span></h2>
+            <div class="modal-ficha-header">
+                <div id="modalFichaPacienteInfo" class="ficha-paciente-info"></div>
+                <button class="btn-secondary" id="btnEditarCadastroFicha">✏️ Editar Cadastro</button>
+            </div>
+            <ul class="nav-ficha">
+                <li><button class="nav-ficha-btn active" data-section="resumo">📊 Resumo</button></li>
+            </ul>
+
+            <div class="ficha-section active" data-section="resumo">
+            </div>
+
+            <!-- SEÇÃO: ALTURA -->
+            <div class="ficha-section" data-section="altura">
+                <h3>Altura do Paciente</h3>
+                <p>Ajuste a altura do paciente para calcular o IMC corretamente.</p>
+                <form class="field-form" id="formAlturaResumo">
+                    <div class="form-group">
+                        <label for="alturaPacienteResumo">Altura (cm)</label>
+                        <input type="number" id="alturaPacienteResumo" placeholder="170">
+                    </div>
+                    <button type="button" class="btn-primary" id="btnSalvarAlturaResumo">💾 Salvar Altura</button>
+                </form>
+            </div>
+
+            <!-- SEÇÃO: PESO -->
+            <div class="ficha-section" data-section="peso">
+                <h3>Peso do Paciente</h3>
+                <p>Registre o peso do paciente para atualizar o IMC.</p>
+                <form class="field-form" id="formPesoResumo">
+                    <div class="form-group">
+                        <label for="pesoPacienteResumo">Peso (kg)</label>
+                        <input type="number" id="pesoPacienteResumo" placeholder="70">
+                    </div>
+                    <button type="button" class="btn-primary" id="btnSalvarPesoResumo">💾 Salvar Peso</button>
+                </form>
+            </div>
+
+            <!-- SEÇÃO: IMC -->
+            <div class="ficha-section" data-section="imc">
+                <h3>IMC do Paciente</h3>
+                <p>O índice de massa corporal é calculado a partir da altura e do peso.</p>
+                <div class="info-card">
+                    <div class="info-card-label">IMC atual</div>
+                    <div class="info-card-value" id="resumoImcValor">-</div>
+                </div>
+                <p id="imcAviso" style="color:#555; margin-top:14px;">Atualize a altura e o peso para calcular o IMC.</p>
+            </div>
+
+            <!-- SEÇÃO: TIPO SANGUÍNEO -->
+            <div class="ficha-section" data-section="tipo-sangue">
+                <h3>Tipo Sanguíneo do Paciente</h3>
+                <form class="field-form" id="formTipoSangueResumo">
+                    <div class="form-group">
+                        <label for="tipoSanguePacienteResumo">Tipo Sanguíneo</label>
+                        <select id="tipoSanguePacienteResumo">
+                            <option value="">-- Selecione --</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-primary" id="btnSalvarTipoSangueResumo">💾 Salvar Tipo Sanguíneo</button>
+                </form>
+            </div>
+
+            <!-- SEÇÃO: INFORMAÇÕES -->
+            <div class="ficha-section" data-section="info">
+                <h3>Informações Clínicas</h3>
+                <form id="formInfoClinica">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="alturaPaciente">Altura (cm)</label>
+                            <input type="number" id="alturaPaciente" placeholder="170">
+                        </div>
+                        <div class="form-group">
+                            <label for="pesoPaciente">Peso (kg)</label>
+                            <input type="number" id="pesoPaciente" placeholder="70">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipoSanguePaciente">Tipo Sanguíneo</label>
+                            <select id="tipoSanguePaciente">
+                                <option value="">-- Selecione --</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoLesaoPaciente">Tipo de Lesão</label>
+                            <input type="text" id="tipoLesaoPaciente" placeholder="Entorse, fratura, distensão...">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doencasClinicasPaciente">Doenças Pré-Existentes</label>
+                            <textarea id="historicoMedicoPaciente" placeholder="Doenças, alergias e histórico geral..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicamentosPaciente">Medicamentos</label>
+                            <textarea id="medicamentosPaciente" placeholder="Medicamentos em uso, doses e frequência..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cirurgiasPaciente">Cirurgias</label>
+                            <textarea id="cirurgiasPaciente" placeholder="Cirurgias prévias, data e resultado..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tratamentoPaciente">Tratamento</label>
+                            <textarea id="tratamentoPaciente" placeholder="Tratamento recomendado..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="historicoMedicoPaciente">Histórico Médico</label>
+                            <textarea id="historicoMedicoPaciente" placeholder="Doenças, alergias e histórico geral..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicamentosPaciente">Medicamentos</label>
+                            <textarea id="medicamentosPaciente" placeholder="Medicamentos em uso, doses e frequência..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cirurgiasPaciente">Cirurgias</label>
+                            <textarea id="cirurgiasPaciente" placeholder="Cirurgias prévias, data e resultado..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tratamentoPaciente">Tratamento</label>
+                            <textarea id="tratamentoPaciente" placeholder="Tratamento recomendado..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="doencasClinicasPaciente">Doenças Pré-Existentes</label>
+                        <textarea id="doencasClinicasPaciente" placeholder="Pressão alta, diabetes, asma..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tratamentoPaciente">Tratamento</label>
+                            <textarea id="tratamentoPaciente" placeholder="Tratamento recomendado..."></textarea>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="nav-info">
+                    <button class="nav-info-btn active" data-subsection="alergias-info">Alergias</button>
+                    <button class="nav-info-btn" data-subsection="medicamentos-info">Medicamentos</button>
+                    <button class="nav-info-btn" data-subsection="cirurgias-info">Cirurgias</button>
+                    <button class="nav-info-btn" data-subsection="historico-info">Histórico de lesão</button>
+                </div>
+
+                <div class="info-subsection active" data-subsection="alergias-info">
+                    <h4>Alergias Registradas</h4>
+                    <form id="formAlergia">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomeAlergia">Nome da Alergia</label>
+                                <input type="text" id="nomeAlergia" placeholder="Penicilina, latex...">
+                            </div>
+                            <div class="form-group">
+                                <label for="nivelAlergia">Nível</label>
+                                <select id="nivelAlergia">
+                                    <option value="leve">Leve</option>
+                                    <option value="moderado" selected>Moderado</option>
+                                    <option value="grave">Grave</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reagaoAlergia">Reação</label>
+                            <textarea id="reagaoAlergia" placeholder="Descreva a reação alérgica..."></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" id="btnAdicionarAlergia">+ Adicionar Alergia</button>
+                    </form>
+                    <div id="listaAlergias" class="lista-items">
+                        <p class="empty-state">Nenhuma alergia registrada.</p>
+                    </div>
+                </div>
+
+                <div class="info-subsection" data-subsection="medicamentos-info">
+                    <h4>Medicamentos em Uso</h4>
+                    <form id="formMedicamento">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomeMedicamento">Nome do Medicamento</label>
+                                <input type="text" id="nomeMedicamento" placeholder="Amlodipina, Metformina...">
+                            </div>
+                            <div class="form-group">
+                                <label for="doseMedicamento">Dose</label>
+                                <input type="text" id="doseMedicamento" placeholder="10mg, 500mg...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="frequenciaMedicamento">Frequência</label>
+                                <select id="frequenciaMedicamento">
+                                    <option value="1x dia">1x ao dia</option>
+                                    <option value="2x dia">2x ao dia</option>
+                                    <option value="3x dia">3x ao dia</option>
+                                    <option value="a cada 12h">A cada 12h</option>
+                                    <option value="a cada 8h">A cada 8h</option>
+                                    <option value="conforme necessário">Conforme necessário</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="motivoMedicamento">Motivo/Indicação</label>
+                                <input type="text" id="motivoMedicamento" placeholder="Hipertensão, diabetes...">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary" id="btnAdicionarMedicamento">+ Adicionar Medicamento</button>
+                    </form>
+                    <div id="listaMedicamentos" class="lista-items">
+                        <p class="empty-state">Nenhum medicamento registrado.</p>
+                    </div>
+                </div>
+
+                <div class="info-subsection" data-subsection="cirurgias-info">
+                    <h4>Cirurgias</h4>
+                    <form id="formCirurgia">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nomeCirurgia">Tipo de Cirurgia</label>
+                                <input type="text" id="nomeCirurgia" placeholder="Apendicectomia, Bypass...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="complicacoesCirurgia">Complicações</label>
+                            <textarea id="complicacoesCirurgia" placeholder="Descreva se houve complicações..."></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" id="btnAdicionarCirurgia">+ Adicionar Cirurgia</button>
+                    </form>
+                    <div id="listaCirurgias" class="lista-items">
+                        <p class="empty-state">Nenhuma cirurgia registrada.</p>
+                    </div>
+                </div>
+
+                <div class="info-subsection" data-subsection="historico-info">
+                    <h4>Histórico de lesão</h4>
+                    <form id="formHistorico">
+                        <div class="form-group">
+                            <label for="dataAtendimento">Data do Atendimento</label>
+                            <input type="date" id="dataAtendimento">
+                        </div>
+                        <div class="form-group">
+                            <label for="queixa">Queixa Principal</label>
+                            <textarea id="queixa" placeholder="Motivo da consulta..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="diagnostico">Diagnóstico</label>
+                            <textarea id="diagnostico" placeholder="Diagnóstico realizado..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="tratamento">Tratamento Prescrito</label>
+                            <textarea id="tratamento" placeholder="Tratamento recomendado..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="observacoes">Observações</label>
+                            <textarea id="observacoes" placeholder="Observações adicionais..."></textarea>
+                        </div>
+                        <button type="button" class="btn-primary" id="btnAdicionarHistorico">+ Adicionar Consulta</button>
+                    </form>
+                    <div id="listaHistorico" class="lista-items">
+                        <p class="empty-state">Nenhuma consulta registrada.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Gestão de Pacientes | Desenvolvido para melhor atendimento</p>
+    </footer>
+
+    <script src="config.js?v=20260414-01"></script>
+    <script src="api-config.js?v=20260414-01"></script>
+    <script src="app.js?v=20260413-06"></script>
+</body>
+</html>
